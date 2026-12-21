@@ -1,10 +1,25 @@
 import Fastify, { type FastifyError } from 'fastify'
+import cors from '@fastify/cors'
 import authRoutes from './routes/auth'
 import { verifyToken } from './middleware/auth';
 import folderRoutes from './routes/folder';
 import fileRoutes from './routes/file';
 
 const fastify = Fastify({logger: true});
+
+// フロントエンド（Vite 開発サーバー）と拡張機能は別オリジンなので、許可するオリジンを明示する。
+// 複数指定したい場合は CORS_ORIGIN をカンマ区切りにする
+const allowedOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+fastify.register(cors, {
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    // ブラウザは Authorization ヘッダーを付ける前に preflight で許可を確認する
+    allowedHeaders: ['Content-Type', 'Authorization'],
+});
 
 fastify.setErrorHandler((error: FastifyError, request,reply) =>{
     if (error.validation) {
