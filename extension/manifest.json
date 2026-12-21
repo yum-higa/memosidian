@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3,
+    "name": "Memosidian Clipper",
+    "version": "0.1.0",
+    "description": "選択したテキストを右クリックから Memosidian のファイルに追記します",
+    "permissions": ["contextMenus", "storage"],
+    "host_permissions": ["http://localhost:3000/*"],
+    "background": {
+        "service_worker": "dist/background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Memosidian"
+    }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Memosidian</title>
+        <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+        <header class="header">
+            <h1>Memosidian</h1>
+            <button id="logout" class="link-button" hidden>ログアウト</button>
+        </header>
+
+        <!-- 未ログイン -->
+        <section id="login-view" hidden>
+            <p class="hint">メモを保存するにはログインしてください。</p>
+            <form id="login-form">
+                <label>
+                    メールアドレス
+                    <input id="email" type="email" autocomplete="email" />
+                </label>
+                <label>
+                    パスワード
+                    <input id="password" type="password" autocomplete="current-password" />
+                </label>
+                <p id="login-error" class="error" hidden></p>
+                <button id="login-submit" type="submit" class="primary">ログイン</button>
+            </form>
+            <p class="hint">アカウント作成は Web アプリから行ってください。</p>
+        </section>
+
+        <!-- ログイン済み -->
+        <section id="main-view" hidden>
+            <div class="block">
+                <div class="block-title">選択したテキスト</div>
+                <div id="selection-preview" class="preview"></div>
+                <label class="checkbox">
+                    <input id="include-source" type="checkbox" checked />
+                    出典 URL を一緒に追記する
+                </label>
+            </div>
+
+            <div class="block">
+                <div class="block-head">
+                    <span class="block-title">保存先</span>
+                    <span class="spacer"></span>
+                    <button id="new-folder" class="link-button">+ フォルダ</button>
+                    <button id="new-file" class="link-button">+ ファイル</button>
+                </div>
+                <div id="create-target" class="hint"></div>
+                <form id="create-form" class="create-form" hidden>
+                    <input id="create-name" type="text" placeholder="名前" />
+                    <button type="submit" class="primary small">作成</button>
+                    <button id="create-cancel" type="button" class="small">やめる</button>
+                </form>
+                <p id="create-error" class="error" hidden></p>
+                <div id="tree" class="tree"></div>
+            </div>
+
+            <p id="save-error" class="error" hidden></p>
+            <button id="save" class="primary" disabled>追記する</button>
+        </section>
+
+        <div id="toast" class="toast" hidden></div>
+
+        <script type="module" src="dist/popup.js"></script>
+    </body>
+</html>
